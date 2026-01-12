@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Islamic Charity Platform Design System
+   Inspired by traditional Islamic art, manuscripts, and mosque architecture
+   Colors: Warm sand, soft gold, cream, deep charcoal
+   All colors in HSL format
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap');
+
+@layer base {
+  :root {
+    /* Primary palette - Warm sand and gold */
+    --background: 40 33% 96%; /* Warm cream */
+    --foreground: 30 10% 20%; /* Deep warm charcoal */
+
+    --card: 40 40% 98%; /* Light cream */
+    --card-foreground: 30 10% 20%;
+
+    --popover: 40 40% 98%;
+    --popover-foreground: 30 10% 20%;
+
+    /* Gold accent - main brand color */
+    --primary: 43 74% 49%; /* Soft gold #D4AF37 */
+    --primary-foreground: 40 40% 98%;
+
+    /* Sand secondary */
+    --secondary: 35 30% 90%; /* Light sand */
+    --secondary-foreground: 30 10% 25%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 30 10% 45%;
+
+    /* Accent - Deeper gold */
+    --accent: 38 60% 45%;
+    --accent-foreground: 40 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 43 74% 49%;
+
+    --radius: 0.75rem;
+
+    /* Custom Islamic palette */
+    --gold: 43 74% 49%;
+    --gold-light: 43 70% 70%;
+    --gold-dark: 43 74% 35%;
+    --sand: 35 30% 90%;
+    --sand-dark: 35 25% 80%;
+    --cream: 40 40% 98%;
+    --charcoal: 30 10% 20%;
+    --success: 142 70% 45%;
+    --islamic-green: 150 50% 40%;
+
+    /* Sidebar */
+    --sidebar-background: 35 30% 94%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 40 40% 98%;
+    --sidebar-accent: 35 25% 88%;
+    --sidebar-accent-foreground: 30 10% 25%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 43 74% 49%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 55%) 0%, hsl(38 60% 45%) 100%);
+    --gradient-sand: linear-gradient(180deg, hsl(40 33% 96%) 0%, hsl(35 30% 92%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(40 40% 99%) 0%, hsl(35 30% 95%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(30 10% 20% / 0.08);
+    --shadow-gold: 0 4px 20px -4px hsl(43 74% 49% / 0.25);
+    --shadow-card: 0 2px 12px -2px hsl(30 10% 20% / 0.06);
+  }
+
+  .dark {
+    --background: 30 15% 12%;
+    --foreground: 35 20% 92%;
+
+    --card: 30 12% 16%;
+    --card-foreground: 35 20% 92%;
+
+    --popover: 30 12% 16%;
+    --popover-foreground: 35 20% 92%;
+
+    --primary: 43 70% 55%;
+    --primary-foreground: 30 15% 12%;
+
+    --secondary: 30 10% 22%;
+    --secondary-foreground: 35 20% 90%;
+
+    --muted: 30 10% 20%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 43 65% 50%;
+    --accent-foreground: 30 15% 12%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 25%;
+    --input: 30 10% 25%;
+    --ring: 43 70% 55%;
+
+    --gold: 43 70% 55%;
+    --gold-light: 43 65% 65%;
+    --gold-dark: 43 74% 40%;
+    --sand: 30 10% 22%;
+    --sand-dark: 30 12% 18%;
+    --cream: 30 12% 16%;
+    --charcoal: 35 20% 92%;
+
+    --sidebar-background: 30 12% 14%;
+    --sidebar-foreground: 35 20% 90%;
+    --sidebar-primary: 43 70% 55%;
+    --sidebar-primary-foreground: 30 15% 12%;
+    --sidebar-accent: 30 10% 20%;
+    --sidebar-accent-foreground: 35 20% 90%;
+    --sidebar-border: 30 10% 22%;
+    --sidebar-ring: 43 70% 55%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(43 70% 55%) 0%, hsl(38 60% 45%) 100%);
+    --gradient-sand: linear-gradient(180deg, hsl(30 15% 12%) 0%, hsl(30 12% 10%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(30 12% 18%) 0%, hsl(30 10% 14%) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-gold: 0 4px 20px -4px hsl(43 70% 55% / 0.2);
+    --shadow-card: 0 2px 12px -2px hsl(0 0% 0% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply bg-background text-foreground font-tajawal antialiased;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-cairo font-bold;
+  }
+
+  /* Quran text styling */
+  .quran-text {
+    font-family: 'Amiri Quran', 'Traditional Arabic', 'Scheherazade New', serif;
+    line-height: 2.2;
+    letter-spacing: 0.02em;
+  }
+
+  /* Arabic numerals */
+  .arabic-nums {
+    font-feature-settings: "locl";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-sand;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/40;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gold/60;
+  }
+}
+
+@layer components {
+  /* Islamic geometric pattern overlay */
+  .islamic-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Card variants */
+  .card-elevated {
+    @apply bg-card rounded-xl;
+    box-shadow: var(--shadow-card);
+    background: var(--gradient-card);
+  }
+
+  .card-gold {
+    @apply rounded-xl border-2 border-primary/20;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-gold);
+  }
+
+  /* Button styles */
+  .btn-gold {
+    @apply px-6 py-3 rounded-lg font-cairo font-semibold text-primary-foreground transition-all duration-300;
+    background: var(--gradient-gold);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .btn-gold:hover {
+    @apply scale-[1.02];
+    box-shadow: 0 6px 24px -4px hsl(43 74% 49% / 0.35);
+  }
+
+  .btn-gold:active {
+    @apply scale-[0.98];
+  }
+
+  /* Tasbeeh button */
+  .tasbeeh-btn {
+    @apply w-20 h-20 rounded-full flex items-center justify-center text-lg font-cairo font-bold transition-all duration-200;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .tasbeeh-btn:hover {
+    @apply scale-105;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .tasbeeh-btn:active {
+    @apply scale-95;
+  }
+
+  /* Navigation link */
+  .nav-link {
+    @apply px-4 py-2 rounded-lg font-cairo font-medium text-foreground/70 transition-all duration-200;
+  }
+
+  .nav-link:hover {
+    @apply text-foreground bg-sand;
+  }
+
+  .nav-link.active {
+    @apply text-primary bg-primary/10;
+  }
+
+  /* Page indicator (Mushaf style) */
+  .page-indicator {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary font-cairo font-bold text-sm;
+  }
+
+  /* Adhkar card */
+  .adhkar-card {
+    @apply p-6 rounded-xl bg-card border border-border/50 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .adhkar-card:hover {
+    @apply border-primary/30;
+    box-shadow: var(--shadow-gold);
+  }
+
+  /* Section heading with decorative lines */
+  .section-heading {
+    @apply flex items-center gap-4 text-2xl font-cairo font-bold text-foreground;
+  }
+
+  .section-heading::before,
+  .section-heading::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-l from-primary/30 to-transparent;
+  }
+
+  .section-heading::after {
+    @apply bg-gradient-to-r;
+  }
+}
+
+@layer utilities {
+  /* Gold text gradient */
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse gold */
+  .pulse-gold {
+    animation: pulseGold 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGold {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(43 74% 49% / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 12px hsl(43 74% 49% / 0);
+    }
+  }
+}
