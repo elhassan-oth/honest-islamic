@@ -7,6 +7,9 @@ import { componentTagger } from "lovable-tagger";
 export default defineConfig(({ mode }) => ({
   // Set `base` for production so GitHub Pages serves assets from the repo path
   base: mode === 'development' ? '/' : '/honest-islamic/',
+  build: {
+    outDir: 'docs',
+  },
   server: {
     host: "::",
     port: 8080,
