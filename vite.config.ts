@@ -5,6 +5,8 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // Set `base` for production so GitHub Pages serves assets from the repo path
+  base: mode === 'development' ? '/' : '/honest-islamic/',
   server: {
     host: "::",
     port: 8080,
